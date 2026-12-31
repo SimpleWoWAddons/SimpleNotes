@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: SimpleNotes
+## Notes: Sticky notes you can drag around, type in and hide, with an overview of all your notes.
+## Author: Tikal Copan
+## Version: 1.0.0
+## SavedVariables: SimpleNotesDB
+## SavedVariablesPerCharacter: SimpleNotesCharDB
+## IconTexture: Interface\Icons\INV_Misc_Note_05
+
+Core.lua
+Note.lua
+Overview.lua
+Options.lua
