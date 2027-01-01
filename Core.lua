@@ -149,12 +149,114 @@ function ns.DeleteNote(id)
 	RefreshWindow()
 end
 
+---------------------------------------------------------------------------
+-- Undo history (this session only)
+-- Keyed by the note table: ids repeat between the account and character
+-- pools, and weak keys let deleted notes drop their history.
+---------------------------------------------------------------------------
+local history = setmetatable({}, { __mode = "k" })
+local MAX_UNDO = 100
+local GROUP_SECONDS = 1
+
+local function Snap(note)
+	return { text = note.text or "", title = note.title or "" }
+end
+
+-- Number of leading bytes a and b have in common.
+local function FirstDiff(a, b)
+	local n = math.min(#a, #b)
+	for i = 1, n do
+		if a:byte(i) ~= b:byte(i) then return i - 1 end
+	end
+	return n
+end
+
+-- Call when a note is loaded into an editor, so the state before the
+-- first edit is known.
+function ns.GetHistory(note)
+	local h = history[note]
+	if not h then
+		h = { current = Snap(note), undo = {}, redo = {}, lastTime = 0 }
+		history[note] = h
+	end
+	return h
+end
+
+-- Typing is grouped into steps: a pause, switching between title and text,
+-- or starting a new word begins a new step, so Ctrl+Z undoes a word at a
+-- time rather than a letter.
+local function Record(note)
+	local h = ns.GetHistory(note)
+	local new, cur = Snap(note), h.current
+	local field
+	if new.text ~= cur.text then
+		field = "text"
+	elseif new.title ~= cur.title then
+		field = "title"
+	else
+		return
+	end
+
+	local now = GetTime()
+	local newStep = now - h.lastTime > GROUP_SECONDS or field ~= h.lastField
+	if not newStep and #new[field] > #cur[field] then
+		local i = FirstDiff(cur[field], new[field]) + 1
+		if new[field]:sub(i, i):match("%s") then newStep = true end
+	end
+	if newStep then
+		h.undo[#h.undo + 1] = cur
+		if #h.undo > MAX_UNDO then table.remove(h.undo, 1) end
+	end
+	wipe(h.redo)
+	h.current = new
+	h.lastTime = now
+	h.lastField = field
+end
+
+local function Restore(id, from, to, editBox, field)
+	local note = ns.GetNote(id)
+	local h = ns.GetHistory(note)
+	local snap = table.remove(h[from])
+	if not snap then return end
+	local old = h.current
+	h[to][#h[to] + 1] = old
+	note.text, note.title = snap.text, snap.title
+	note.modified = time()
+	h.current = Snap(note)
+	h.lastTime = 0 -- the next keystroke always starts a new step
+	ns.SyncNote(id)
+	ns.SyncOverview(id)
+	-- Put the cursor where the change happened.
+	if editBox and field then
+		local a, b = old[field], snap[field]
+		local pos = FirstDiff(a, b) + math.max(0, #b - #a)
+		editBox:SetCursorPosition(pos)
+	end
+end
+
+function ns.Undo(id, editBox, field) Restore(id, "undo", "redo", editBox, field) end
+function ns.Redo(id, editBox, field) Restore(id, "redo", "undo", editBox, field) end
+
+-- OnKeyDown handler for note editors. field is "text" or "title".
+function ns.HandleUndoKey(id, key, editBox, field)
+	if not (ns.GetNote(id) and IsControlKeyDown()) then return false end
+	if key == "Z" and not IsShiftKeyDown() then
+		ns.Undo(id, editBox, field)
+	elseif key == "Y" or key == "Z" then
+		ns.Redo(id, editBox, field)
+	else
+		return false
+	end
+	return true
+end
+
 -- Called whenever a note's text/title changes; source is the frame that
 -- made the change so it doesn't get its own text pushed back at it.
 function ns.NoteEdited(id, source)
 	local note = ns.GetNote(id)
 	if not note then return end
 	note.modified = time()
+	Record(note)
 	ns.SyncNote(id, source)
 	ns.SyncOverview(id, source)
 end

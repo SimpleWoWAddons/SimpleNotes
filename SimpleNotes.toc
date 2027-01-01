@@ -2,7 +2,7 @@
 ## Title: SimpleNotes
 ## Notes: Sticky notes you can drag around, type in and hide, with an overview of all your notes.
 ## Author: Tikal Copan
-## Version: 1.0.0
+## Version: 1.1.0
 ## SavedVariables: SimpleNotesDB
 ## SavedVariablesPerCharacter: SimpleNotesCharDB
 ## IconTexture: Interface\Icons\INV_Misc_Note_05

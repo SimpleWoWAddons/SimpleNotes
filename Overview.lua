@@ -156,6 +156,9 @@ local function BuildWindow()
 		note.title = strtrim(self:GetText())
 		ns.NoteEdited(selectedId, f)
 	end)
+	titleBox:SetScript("OnKeyDown", function(self, key)
+		ns.HandleUndoKey(selectedId, key, self, "title")
+	end)
 
 	local bodyInset = CreateFrame("Frame", nil, right, "InsetFrameTemplate")
 	bodyInset:SetPoint("TOPLEFT", 0, -42)
@@ -178,6 +181,9 @@ local function BuildWindow()
 		if not note then return end
 		note.text = body:GetInputText()
 		ns.NoteEdited(selectedId, f)
+	end, f)
+	body:RegisterCallback("OnKeyDown", function(_, _, key)
+		ns.HandleUndoKey(selectedId, key, body, "text")
 	end, f)
 	f.fontSize = ns.db.fontSize
 
@@ -216,6 +222,7 @@ local function BuildWindow()
 	-- Fill the editor from the selected note.
 	function f:LoadSelected()
 		local note = ns.GetNote(selectedId)
+		if note then ns.GetHistory(note) end
 		self.loading = true
 		titleBox:SetText(note and note.title or "")
 		body:SetText(note and note.text or "")

@@ -33,6 +33,7 @@ The options window and the overview can also be opened from **Game Menu → Opti
 - **Rename:** double-click the title bar (or edit the title in the overview). Untitled notes use their first few words as a title.
 - **Lock:** the padlock in the title bar. A locked note can't be moved or resized.
 - **Hide:** the `-` button. The note leaves the screen but stays in the overview.
+- **Undo:** Ctrl+Z undoes your typing a word at a time, and Ctrl+Y (or Ctrl+Shift+Z) redoes it. This works in a note's text and title, in the note itself and in the overview. The history lasts until you log out or `/reload`.
 - **Delete:** the `X` button. You are asked to confirm first.
 - **Right-click** the title bar for rename, lock, colour, hide, overview and delete.
 

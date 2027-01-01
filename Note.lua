@@ -95,6 +95,7 @@ end
 function noteMethods:Load()
 	local note = ns.GetNote(self.noteId)
 	if not note then return end
+	ns.GetHistory(note)
 	self:SetSize(note.width or ns.db.defaultWidth, note.height or ns.db.defaultHeight)
 	self:ClearAllPoints()
 	self:SetPoint(unpack(note.point or { "CENTER", 0, 0 }))
@@ -110,6 +111,7 @@ function noteMethods:StartRename()
 	local note = ns.GetNote(self.noteId)
 	if not note then return end
 	self.title:Hide()
+	self.titleEdit.original = note.title or "" -- Ctrl+Z while renaming goes back to this
 	self.titleEdit:SetText(note.title or "")
 	self.titleEdit:Show()
 	self.titleEdit:SetFocus()
@@ -221,6 +223,14 @@ local function CreateNoteFrame()
 	titleEdit:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
 	titleEdit:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
 	titleEdit:SetScript("OnEditFocusLost", FinishRename)
+	-- The rename only reaches the note when it finishes, so undo here just
+	-- restores the title from before the rename started.
+	titleEdit:SetScript("OnKeyDown", function(self, key)
+		if key == "Z" and IsControlKeyDown() and self.original then
+			self:SetText(self.original)
+			self:SetCursorPosition(#self.original)
+		end
+	end)
 	f.titleEdit = titleEdit
 
 	-- Body: multi-line scrolling edit box with a scroll bar that shows when needed.
@@ -255,6 +265,9 @@ local function CreateNoteFrame()
 		if not note then return end
 		note.text = body:GetInputText()
 		ns.NoteEdited(f.noteId, f)
+	end, f)
+	body:RegisterCallback("OnKeyDown", function(_, _, key)
+		ns.HandleUndoKey(f.noteId, key, body, "text")
 	end, f)
 
 	-- Resize grip, bottom right.
