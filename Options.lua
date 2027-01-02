@@ -23,7 +23,7 @@ local function SetControlEnabled(control, enabled)
 end
 
 ---------------------------------------------------------------------------
--- Widgets (same look as TikalsCastBar / TikalsTooltip)
+-- Widgets (same look as TikalsCastBars / TikalsTooltip)
 ---------------------------------------------------------------------------
 local function Label(parent, text, x, y, template)
 	local fs = parent:CreateFontString(nil, "ARTWORK", template or "GameFontNormal")
