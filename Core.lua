@@ -2,8 +2,8 @@ local ADDON, ns = ...
 
 ---------------------------------------------------------------------------
 -- Saved variables
---   SimpleNotesDB      = { settings = {...}, notes = {...}, nextId = n }  (account)
---   SimpleNotesCharDB  = { notes = {...}, nextId = n }                    (this character)
+--   TikalsNotesDB      = { settings = {...}, notes = {...}, nextId = n }  (account)
+--   TikalsNotesCharDB  = { notes = {...}, nextId = n }                    (this character)
 -- Notes are keyed by id. Which pool is used depends on settings.perCharacter;
 -- both pools are always kept, so switching never loses anything.
 ---------------------------------------------------------------------------
@@ -75,7 +75,7 @@ end
 -- Notes
 ---------------------------------------------------------------------------
 function ns.Pool()
-	return ns.db.perCharacter and SimpleNotesCharDB or SimpleNotesDB
+	return ns.db.perCharacter and TikalsNotesCharDB or TikalsNotesDB
 end
 
 function ns.GetNote(id)
@@ -297,7 +297,7 @@ end
 ---------------------------------------------------------------------------
 -- Delete confirmation
 ---------------------------------------------------------------------------
-StaticPopupDialogs["SIMPLENOTES_DELETE"] = {
+StaticPopupDialogs["TIKALSNOTES_DELETE"] = {
 	text = "Delete note \"%s\"?\nThis cannot be undone.",
 	button1 = YES,
 	button2 = NO,
@@ -316,18 +316,18 @@ function ns.ConfirmDelete(id)
 		ns.DeleteNote(id)
 		return
 	end
-	StaticPopup_Show("SIMPLENOTES_DELETE", ns.NoteTitle(note), nil, id)
+	StaticPopup_Show("TIKALSNOTES_DELETE", ns.NoteTitle(note), nil, id)
 end
 
 ---------------------------------------------------------------------------
 -- Init & slash command
 ---------------------------------------------------------------------------
 function ns.Print(msg)
-	print("|cff66bbffSimpleNotes|r: " .. msg)
+	print("|cff66bbffTikalsNotes|r: " .. msg)
 end
 
 -- Font object shared by every note body, so the size option updates them all.
-ns.font = CreateFont("SimpleNotesFont")
+ns.font = CreateFont("TikalsNotesFont")
 ns.font:CopyFontObject(GameFontHighlight)
 
 function ns.Apply()
@@ -341,10 +341,10 @@ loader:RegisterEvent("ADDON_LOADED")
 loader:RegisterEvent("PLAYER_LOGIN")
 loader:SetScript("OnEvent", function(self, event, arg1)
 	if event == "ADDON_LOADED" and arg1 == ADDON then
-		SimpleNotesDB = InitPool(SimpleNotesDB or {})
-		SimpleNotesCharDB = InitPool(SimpleNotesCharDB or {})
-		SimpleNotesDB.settings = SimpleNotesDB.settings or {}
-		ns.db = CopyDefaults(ns.defaults, SimpleNotesDB.settings)
+		TikalsNotesDB = InitPool(TikalsNotesDB or {})
+		TikalsNotesCharDB = InitPool(TikalsNotesCharDB or {})
+		TikalsNotesDB.settings = TikalsNotesDB.settings or {}
+		ns.db = CopyDefaults(ns.defaults, TikalsNotesDB.settings)
 		self:UnregisterEvent("ADDON_LOADED")
 	elseif event == "PLAYER_LOGIN" then
 		ns.Apply()
@@ -352,9 +352,9 @@ loader:SetScript("OnEvent", function(self, event, arg1)
 	end
 end)
 
-SLASH_SIMPLENOTES1 = "/sn"
-SLASH_SIMPLENOTES2 = "/simplenotes"
-SlashCmdList.SIMPLENOTES = function(msg)
+SLASH_TIKALSNOTES1 = "/tn"
+SLASH_TIKALSNOTES2 = "/tikalsnotes"
+SlashCmdList.TIKALSNOTES = function(msg)
 	msg = strtrim(msg or "")
 	local cmd, rest = msg:match("^(%S*)%s*(.-)$")
 	cmd = (cmd or ""):lower()
@@ -373,6 +373,6 @@ SlashCmdList.SIMPLENOTES = function(msg)
 		RefreshWindow()
 		ns.Print("Settings reset (your notes were kept).")
 	else
-		ns.Print("Commands: /sn (overview), /sn new [title], /sn show, /sn hide, /sn options, /sn reset")
+		ns.Print("Commands: /tn (overview), /tn new [title], /tn show, /tn hide, /tn options, /tn reset")
 	end
 end

@@ -1,30 +1,30 @@
-# SimpleNotes
+# TikalsNotes
 
 Sticky notes for WoW Forever. Make as many notes as you like, drag them anywhere on screen, type in them, resize, tint and lock them, or hide them and find them again in the notes overview. Notes are saved between sessions.
 
 ## Install
 
-1. Download `SimpleNotes-<version>.zip` from the
-   [latest release](https://github.com/SimpleWoWAddons/SimpleNotes/releases/latest).
+1. Download `TikalsNotes-<version>.zip` from the
+   [latest release](https://github.com/TikalsWoWAddons/TikalsNotes/releases/latest).
 2. Extract it into `World of Warcraft\_forever_\Interface\AddOns\`, so you end up with
-   `AddOns\SimpleNotes\SimpleNotes.toc`.
+   `AddOns\TikalsNotes\TikalsNotes.toc`.
 3. `/reload` or restart the game.
 
 Do not use GitHub's green **Code > Download ZIP** button: that zip unpacks to a folder named
-`SimpleNotes-main`, which WoW will not load unless you rename it to `SimpleNotes`.
+`TikalsNotes-main`, which WoW will not load unless you rename it to `TikalsNotes`.
 
 ## Usage
 
 | Command | What it does |
 | --- | --- |
-| `/sn` | Open or close the notes overview |
-| `/sn new [title]` | Make a new sticky note (optionally with a title) |
-| `/sn show` | Show all notes on screen |
-| `/sn hide` | Hide all notes (they stay in the overview) |
-| `/sn options` | Open or close the options window |
-| `/sn reset` | Restore the default settings (notes are kept) |
+| `/tn` | Open or close the notes overview |
+| `/tn new [title]` | Make a new sticky note (optionally with a title) |
+| `/tn show` | Show all notes on screen |
+| `/tn hide` | Hide all notes (they stay in the overview) |
+| `/tn options` | Open or close the options window |
+| `/tn reset` | Restore the default settings (notes are kept) |
 
-The options window and the overview can also be opened from **Game Menu → Options → AddOns → SimpleNotes**.
+The options window and the overview can also be opened from **Game Menu → Options → AddOns → TikalsNotes**.
 
 ### Sticky notes
 
@@ -51,7 +51,7 @@ The left side lists all your notes, newest edit first. A note icon marks the not
 
 ## Notes
 
-- Account settings and the shared notes are saved in `SimpleNotesDB`. Per-character notes are saved in `SimpleNotesCharDB`.
+- Account settings and the shared notes are saved in `TikalsNotesDB`. Per-character notes are saved in `TikalsNotesCharDB`.
 - Text is saved as you type. Reset all only resets settings and never deletes notes.
 
 ## License

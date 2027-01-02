@@ -72,7 +72,7 @@ local function Button(parent, text, width)
 end
 
 local function BuildWindow()
-	local f = CreateFrame("Frame", "SimpleNotesOverview", UIParent, "BasicFrameTemplateWithInset")
+	local f = CreateFrame("Frame", "TikalsNotesOverview", UIParent, "BasicFrameTemplateWithInset")
 	f:SetSize(700, 440)
 	f:SetPoint("CENTER", 0, 40)
 	f:SetFrameStrata("HIGH")
@@ -88,7 +88,7 @@ local function BuildWindow()
 
 	local title = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 	title:SetPoint("TOP", 0, -5)
-	title:SetText("SimpleNotes")
+	title:SetText("TikalsNotes")
 
 	-- Header: per-character toggle + count
 	local perChar = CreateFrame("CheckButton", nil, f, "UICheckButtonTemplate")

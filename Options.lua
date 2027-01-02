@@ -23,7 +23,7 @@ local function SetControlEnabled(control, enabled)
 end
 
 ---------------------------------------------------------------------------
--- Widgets (same look as SimpleCastBar / SimpleTooltip)
+-- Widgets (same look as TikalsCastBar / TikalsTooltip)
 ---------------------------------------------------------------------------
 local function Label(parent, text, x, y, template)
 	local fs = parent:CreateFontString(nil, "ARTWORK", template or "GameFontNormal")
@@ -59,7 +59,7 @@ end
 local sliderCount = 0
 local function Slider(parent, text, key, min, max, step, fmt, x, y, isEnabled)
 	sliderCount = sliderCount + 1
-	local s = CreateFrame("Slider", "SimpleNotesOptionsSlider" .. sliderCount, parent, "UISliderTemplateWithLabels")
+	local s = CreateFrame("Slider", "TikalsNotesOptionsSlider" .. sliderCount, parent, "UISliderTemplateWithLabels")
 	s:SetPoint("TOPLEFT", x + 24, y)
 	s:SetSize(142, 17)
 	s:SetMinMaxValues(min, max)
@@ -159,7 +159,7 @@ local function ColorOptions()
 end
 
 local function BuildWindow()
-	local f = CreateFrame("Frame", "SimpleNotesOptions", UIParent, "BasicFrameTemplateWithInset")
+	local f = CreateFrame("Frame", "TikalsNotesOptions", UIParent, "BasicFrameTemplateWithInset")
 	f:SetWidth(480)
 	f:SetPoint("CENTER", 0, 40)
 	f:SetFrameStrata("DIALOG")
@@ -174,7 +174,7 @@ local function BuildWindow()
 
 	local title = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 	title:SetPoint("TOP", 0, -5)
-	title:SetText("SimpleNotes")
+	title:SetText("TikalsNotes")
 
 	-- Header: show / hide every note
 	local showAll = CreateFrame("CheckButton", nil, f, "UICheckButtonTemplate")
@@ -260,10 +260,10 @@ function ns.CreateOptions()
 	local panel = CreateFrame("Frame")
 	local title = panel:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
 	title:SetPoint("TOPLEFT", 16, -16)
-	title:SetText("SimpleNotes")
+	title:SetText("TikalsNotes")
 	local desc = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
 	desc:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -8)
-	desc:SetText("Sticky notes you can drag around, type in and hide.\nType /sn for the notes overview, or /sn new to make a note.")
+	desc:SetText("Sticky notes you can drag around, type in and hide.\nType /tn for the notes overview, or /tn new to make a note.")
 	desc:SetJustifyH("LEFT")
 
 	local function CloseSettings()
@@ -273,7 +273,7 @@ function ns.CreateOptions()
 	local open = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
 	open:SetSize(200, 26)
 	open:SetPoint("TOPLEFT", desc, "BOTTOMLEFT", 0, -16)
-	open:SetText("Open SimpleNotes")
+	open:SetText("Open TikalsNotes")
 	open:SetScript("OnClick", function()
 		CloseSettings()
 		if not (ns.optionsFrame and ns.optionsFrame:IsShown()) then ns.ToggleOptions() end
@@ -288,6 +288,6 @@ function ns.CreateOptions()
 		ns.ShowOverview()
 	end)
 
-	local category = Settings.RegisterCanvasLayoutCategory(panel, "SimpleNotes")
+	local category = Settings.RegisterCanvasLayoutCategory(panel, "TikalsNotes")
 	Settings.RegisterAddOnCategory(category)
 end

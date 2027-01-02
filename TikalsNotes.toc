@@ -1,10 +1,10 @@
 ## Interface: 16001
-## Title: SimpleNotes
+## Title: TikalsNotes
 ## Notes: Sticky notes you can drag around, type in and hide, with an overview of all your notes.
 ## Author: Tikal Copan
-## Version: 1.1.0
-## SavedVariables: SimpleNotesDB
-## SavedVariablesPerCharacter: SimpleNotesCharDB
+## Version: 2.0.0
+## SavedVariables: TikalsNotesDB
+## SavedVariablesPerCharacter: TikalsNotesCharDB
 ## IconTexture: Interface\Icons\INV_Misc_Note_05
 
 Core.lua

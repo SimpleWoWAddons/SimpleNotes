@@ -133,7 +133,7 @@ end
 local frameCount = 0
 local function CreateNoteFrame()
 	frameCount = frameCount + 1
-	local f = CreateFrame("Frame", "SimpleNotesNote" .. frameCount, UIParent, "BackdropTemplate")
+	local f = CreateFrame("Frame", "TikalsNotesNote" .. frameCount, UIParent, "BackdropTemplate")
 	Mixin(f, noteMethods)
 	f:SetBackdrop(BACKDROP)
 	f:SetFrameStrata("MEDIUM")
@@ -186,7 +186,7 @@ local function CreateNoteFrame()
 	hide:SetHighlightTexture("Interface\\Buttons\\UI-Panel-MinimizeButton-Highlight", "ADD")
 	hide:SetScript("OnClick", function() ns.SetNoteShown(f.noteId, false) end)
 	hide:SetScript("OnEnter", function(self)
-		ShowTooltip(self, "Hide note", "It stays in the overview (/sn), where you can show it again.")
+		ShowTooltip(self, "Hide note", "It stays in the overview (/tn), where you can show it again.")
 	end)
 
 	local lock = HeaderButton(header, 14)
